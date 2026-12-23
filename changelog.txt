@@ -1,2 +1,1 @@
-1.02
-- 移除合并壳对系统厂商属性的改写，恢复原版换 keybox 不碰系统属性的行为；保留 TEE 修复。
+1.02 - Remove wrapper manufacturer prop override (stock keybox switching, TEE shim kept).
