@@ -1,1 +1,1 @@
-1.1 - Bump version to 1.1; switch update URLs to jsDelivr CDN (raw.githubusercontent direct unreachable); built-in rkpvb Maple-only auto-hotload.
+1.1 - Switch update URLs to fastly.jsdelivr.net CDN (reachable directly on device without proxy); version 1.1.
