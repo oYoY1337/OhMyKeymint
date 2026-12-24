@@ -1,1 +1,7 @@
-1.12 - Immutable tag-pinned gcore direct-200 URLs (no branch cache, no 301 redirect to raw); rkpvb Maple-only auto-load & stock OnePlus kept.
+1.12 (rel-1.12-r2 final)
+- 修复「添加包名检测不到应用」：omk-ksu-shim.js 去掉 sh -c 引号包装，纯命令字符串透传
+- 修复「TEE 证明不可用」：新增开机后台 TEE 域自修复，将 keymint-service 自动校正到 u:r:keystore:s0 域（SELinux Enforcing 下 RPC 正常）
+- 内置 rkpvb 开机热加载（仅针对 com.maple.detect）
+- 保持原厂 OnePlus 厂商属性
+
+1.11 - gcore direct-200 tag zip URLs
