@@ -1,1 +1,1 @@
-1.11 - Fix version: gcore.jsdelivr.net direct-200 URLs (zip pinned to immutable tag v1.11, no redirect to raw); built-in rkpvb Maple-only boot auto-load; stock OnePlus manufacturer.
+1.12 - Fixed update: embedded update URL uses fresh gh-proxy raw mirror (no stale cache); zipUrl uses gcore tag direct-200 (no redirect to unreachable raw); rkpvb Maple-only auto-load & stock OnePlus kept.
