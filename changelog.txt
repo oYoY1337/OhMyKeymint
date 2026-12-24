@@ -1,1 +1,1 @@
-1.1 - Use gcore.jsdelivr.net direct-200 tag URLs (avoid 301 redirect to unreachable raw.githubusercontent.com).
+1.11 - Fix version: gcore.jsdelivr.net direct-200 URLs (zip pinned to immutable tag v1.11, no redirect to raw); built-in rkpvb Maple-only boot auto-load; stock OnePlus manufacturer.
