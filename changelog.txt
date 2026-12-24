@@ -1,2 +1,1 @@
-1.1 - Bump version to 1.1 (built-in rkpvb Maple-only boot auto-hotload, stock manufacturer untouched)
-1.02 - Bundled rkpvb LKM, removed manufacturer prop override
+1.1 - Bump version to 1.1; switch update URLs to jsDelivr CDN (raw.githubusercontent direct unreachable); built-in rkpvb Maple-only auto-hotload.
