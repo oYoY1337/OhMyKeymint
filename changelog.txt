@@ -1,7 +1,9 @@
-1.12 (rel-1.12-r2 final)
-- 修复「添加包名检测不到应用」：omk-ksu-shim.js 去掉 sh -c 引号包装，纯命令字符串透传
-- 修复「TEE 证明不可用」：新增开机后台 TEE 域自修复，将 keymint-service 自动校正到 u:r:keystore:s0 域（SELinux Enforcing 下 RPC 正常）
-- 内置 rkpvb 开机热加载（仅针对 com.maple.detect）
-- 保持原厂 OnePlus 厂商属性
+1.12 (rel-1.12-r3 reboot-proof TEE fix)
+- 彻底修复重启后 TEE 不可用：内置 bin/keymint-service 包装模板，让模块看门狗直接把守护进程拉起到 u:r:keystore:s0 域并加载线程名 shim
+- 自修复脚本改为读 keymint.pid（不受 hide_proc 影响）并支持全新安装自动创建 keymint-service.bin
+- 修复 omk-apply-props.sh 末尾空 if 语法错误
+- 修复「添加包名检测不到应用」：omk-ksu-shim.js 纯命令字符串透传
+- 内置 rkpvb（仅针对 Maple）与 OnePlus 原厂厂商属性
 
-1.11 - gcore direct-200 tag zip URLs
+1.12 (rel-1.12-r2)
+- Package picker + first TEE domain fix
