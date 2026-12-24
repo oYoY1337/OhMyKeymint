@@ -1,1 +1,1 @@
-1.12 - Fixed update: embedded update URL uses fresh gh-proxy raw mirror (no stale cache); zipUrl uses gcore tag direct-200 (no redirect to unreachable raw); rkpvb Maple-only auto-load & stock OnePlus kept.
+1.12 - Immutable tag-pinned gcore direct-200 URLs (no branch cache, no 301 redirect to raw); rkpvb Maple-only auto-load & stock OnePlus kept.
