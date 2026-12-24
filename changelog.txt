@@ -1,4 +1,2 @@
-1.02
-- 内置 rkpvb LKM 热加载，开机后台自动加载（仅针对 Maple，绝不含游戏）
-- 移除合并壳对系统厂商属性的改写，保持原厂 OnePlus 属性，不影响王者高帧率
-- rkpvb 组件源自 GPL-3.0 项目 Najip/RKP-Mfr-Auto-Match v0.4.8
+1.1 - Bump version to 1.1 (built-in rkpvb Maple-only boot auto-hotload, stock manufacturer untouched)
+1.02 - Bundled rkpvb LKM, removed manufacturer prop override
