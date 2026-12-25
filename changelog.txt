@@ -1,14 +1,11 @@
-OMK for SKRoot 1.13.1 热修复日志
+OMK for SKRoot 1.13.2 更新日志
 更新日期：2026-12-25
 
-【热修复】
-- 修复 1.13 中 WebUI 的 TEE 状态与证书(keybox)状态显示「检测不到 / helper binaries are not installed」的问题：WebUI 查询前会做 `[ -x ... ] && [ -x ... ]` 文件可执行预检，1.13 收紧 shim 时漏掉了这条预检导致解析失败。现已统一回核心官方配套的 WebUI 桥接脚本。
-
-【1.13 主要更新内容】
-1. 安全自修复：修复守护脚本 PID 复用误杀问题，优雅重启 + 30s 冷却，keybox 异常不再反复重启。
-2. 稳定性加固：shim 子进程不污染、清理旧包装冲突、修复 WebUI「同步补丁」双开服务。
-3. 模块隐藏与防变砖：RKP 模块名改为 mtclk（仅作用于 Maple，不动游戏），新增防开机循环保护。
-4. 保持系统原厂 OnePlus 属性（游戏高帧率不受影响），移除 PIF 指纹伪装配置。
+1. 修复早期版本中 WebUI 的 TEE 状态与证书状态检测不到的问题，桥接脚本统一为核心官方配套逻辑。
+2. 隐藏「工具」页中未启用的「伪装 PIF 指纹」入口（同组清除 GMS 缓存功能保留，底层 PIF 保持关闭）。
+3. WebUI 稳定性增强：接口请求增加超时保护，避免异常时一直卡在检测中；添加应用列表支持缓存自动补拉。
+4. 后台日志防膨胀：守护日志超过 4MB 时自动原地截断保留尾部 2MB，不影响进程运行与 TEE 功能。
+5. 保持 1.13 系列的安全自修复、模块名 mtclk 隐藏、防变砖保护与 OnePlus 原厂属性。
 
 下载地址：
-https://gcore.jsdelivr.net/gh/oYoY1337/OMK-update@rel-1.13.1/release/OMK-1.13.1.zip
+https://gcore.jsdelivr.net/gh/oYoY1337/OMK-update@rel-1.13.2/release/OMK-1.13.2.zip
