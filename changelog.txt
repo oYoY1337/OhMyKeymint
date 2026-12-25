@@ -1,9 +1,38 @@
-1.12 (rel-1.12-r3 reboot-proof TEE fix)
-- 彻底修复重启后 TEE 不可用：内置 bin/keymint-service 包装模板，让模块看门狗直接把守护进程拉起到 u:r:keystore:s0 域并加载线程名 shim
-- 自修复脚本改为读 keymint.pid（不受 hide_proc 影响）并支持全新安装自动创建 keymint-service.bin
-- 修复 omk-apply-props.sh 末尾空 if 语法错误
-- 修复「添加包名检测不到应用」：omk-ksu-shim.js 纯命令字符串透传
-- 内置 rkpvb（仅针对 Maple）与 OnePlus 原厂厂商属性
+OMK for SKRoot 1.13 更新日志
+发布日期：2026-12-25
+适用环境：SKRoot（兼容 Magisk/KernelSU 之外的 SKRoot 模块加载方式；不含 PIF 指纹伪装）
 
-1.12 (rel-1.12-r2)
-- Package picker + first TEE domain fix
+【一、守护与自修复（重要安全修复）】
+1. 修复 TEE 自修复脚本在 PID 过期/复用时误杀无关进程（如厂商 TEE 服务、普通 App）的严重隐患：
+   - 发信号前严格校验目标必须是本模块的 keymint 守护二进制（comm + /proc/<pid>/exe 双重核对）；
+   - 重启前确认 SKRoot 监督者 kservice 存活；先 SIGTERM 优雅退出，超时再补 SIGKILL；全局重启冷却不少于 30 秒。
+2. 优化重启触发逻辑：只有在「包装脚本缺失/被改」或「运行进程 SELinux 域不是 keystore」时才触发修复重启；当包装正确但 TEE 状态异常（如 keybox 过期、网络/GMS 问题）时只记录日志，不再反复杀进程。
+3. 暂停开关 disable-domain-fix 在任何写文件或杀进程动作之前生效；消除旧包装文件残留导致的包装不更新问题。
+
+【二、包装与线程名 shim 链路重构】
+1. wrapper 脚本不再 export LD_PRELOAD，改由 km_setcon 在 exec 守护二进制前最后一步注入 shim 并切换到 u:r:keystore:s0 域，wrapper 和 km_setcon 自身完全不加载 shim。
+2. shim 增加子进程自隔离：守护派生的非 keymint 子进程加载到 shim 时自动禁用钩子并清除 LD_PRELOAD，不再污染系统子 shell/工具进程的线程名。
+3. 清理会覆盖新包装的旧脚本 omk-tee-fix.sh；所有包装与二进制替换改为临时文件校验 ELF 后原子 mv 写入。
+
+【三、WebUI 与配置脚本修复】
+1. 修复 WebUI「同步安全补丁」按钮会绕过包装直启裸 kwrkmint 导致双开守护抢 rpc.sock 的问题（改为验证监督者重拉的新 PID，超时明确报错）。
+2. 修复 WebUI 前端桥接 omk-ksu-shim.js：keymint/kwrkmint 统一映射到包装脚本 keymint-service；去掉吞掉 && 执行链的假成功短路；修复添加包名列表为空的问题。
+3. omk-system-tee.sh 增加包名字符白名单过滤并限定只合并 [filter] 段 deny_packages，防止自定义列表拼出非法 TOML。
+4. 移除 PIF 指纹伪装配置（omk-apply-props.sh 自动跳过 PIF 分支，不影响 BL 锁定属性维护与原厂 OnePlus 机型属性）。
+
+【四、rkpvb（Maple 专用 RKP 伪装）自启与防变砖】
+1. 模块加载名显示为 mtclk，避免普通 App 通过 /sys/module/rkpvb 固定名字探测到伪装模块；仅对 com.maple.detect 生效，绝不 hook 游戏进程，不改动系统厂商属性（保持 OnePlus，游戏高帧率不受影响）。
+2. 新增持久防变砖保护（.boot_guard）：连续 2 次加载后系统未稳定运行满 120 秒（内核 panic）时，下一趟自动跳过加载并递减计数（交替保护、绝不永久自锁）；任何未崩溃的正常脚本退出自动清零；正常启动满 120 秒自动清零。
+3. 自动加载严格匹配当前内核 KMI（忽略跨内核手动 setkmi 固定值），防止强改 vermagic 跨大版本硬加载。
+4. apps 参数按内核规则过滤用户应用 UID 范围（uid % 100000 在 10000–19999）与包名长度；load/boot/unload/sync 增加 flock 互斥锁；rmmod 失败不盲目重载；修复脚本退出码恒为 0 和相对路径调用解析错误目录的问题。
+
+【五、原生壳、打包与可复现构建】
+1. 主入口增加互斥锁保护路径与 dlopen 句柄缓存，统一规范化模块私有目录，去掉单设备硬编码路径回退；核心初始化返回 0 才启动后台守护。
+2. 后台子进程使用 execve 替代 execl，并通过 close_range 关闭所有继承的 fd、重置信号掩码，避免永久守护进程占住宿主加载器的管道或锁文件。
+3. 修复转发层错误码（区分 ERR_MODULE_DLOPEN / ERR_MODULE_DLSYM）、退出动作失败默认 KeepRunning、安装检查核心缺失时 fail-closed 否决。
+4. build.py 现在一并编译线程名 shim（杜绝源码与二进制脱节），全条目规范 Unix 权限位与固定时间戳，支持确定性可复现打包；加入开发期开关/日志黑名单过滤与打包后全量自检。
+5. 运行时配置建议对齐官方安全基线（安装后配置持久保存在 /data/misc/keystore/omk/）：allow_unknown_package=false、关闭自动添加新应用、keymint 日志级别 warn、文件属主对齐 1017:1017 以消除日志锁报错。
+
+【升级说明】
+- 直接覆盖安装本 zip 即可（保持模块私有目录结构）。
+- 更新后首次重启会自动完成包装对齐；日常使用 TEE 证明为 normal，Maple 日常检测可通过 RKP 状态伪装。
