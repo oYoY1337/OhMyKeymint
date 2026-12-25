@@ -6,10 +6,3 @@ OMK for SKRoot 1.13.2 更新日志
 3. WebUI 更稳定：请求增加超时保护避免一直卡在检测中，添加应用列表支持缓存自动补拉。
 4. 日志防膨胀：守护日志超过 4MB 自动原地截断保留尾部 2MB，不影响进程与 TEE 运行。
 5. 保持安全自修复、模块名 mtclk 隐藏、防变砖保护与 OnePlus 原厂属性。
-
-下载地址（国内 CDN 主链接）：
-https://gcore.jsdelivr.net/gh/oYoY1337/OMK-update@rel-1.13.2-r2/release/OMK-1.13.2.zip
-备用下载 1（GitHub Release 官方附件）：
-https://github.com/oYoY1337/OMK-update/releases/download/rel-1.13.2/OMK-1.13.2.zip
-备用下载 2（加速代理镜像）：
-https://ghfast.top/https://github.com/oYoY1337/OMK-update/releases/download/rel-1.13.2/OMK-1.13.2.zip
