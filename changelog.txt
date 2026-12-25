@@ -1,11 +1,13 @@
 OMK for SKRoot 1.13.2 更新日志
 更新日期：2026-12-25
 
-1. 修复早期版本中 WebUI 的 TEE 状态与证书状态检测不到的问题，桥接脚本统一为核心官方配套逻辑。
-2. 隐藏「工具」页中未启用的「伪装 PIF 指纹」入口（同组清除 GMS 缓存功能保留，底层 PIF 保持关闭）。
-3. WebUI 稳定性增强：接口请求增加超时保护，避免异常时一直卡在检测中；添加应用列表支持缓存自动补拉。
-4. 后台日志防膨胀：守护日志超过 4MB 时自动原地截断保留尾部 2MB，不影响进程运行与 TEE 功能。
-5. 保持 1.13 系列的安全自修复、模块名 mtclk 隐藏、防变砖保护与 OnePlus 原厂属性。
+1. 修复 WebUI 的 TEE 状态和证书状态检测不到的问题，桥接统一为核心官方配套逻辑。
+2. 隐藏「工具」页未启用的「伪装 PIF 指纹」入口（保留同组清除 GMS 缓存功能，PIF 底层保持关闭）。
+3. WebUI 更稳定：请求增加超时保护避免一直卡在检测中，添加应用列表支持缓存自动补拉。
+4. 日志防膨胀：守护日志超过 4MB 自动原地截断保留尾部 2MB，不影响进程与 TEE 运行。
+5. 保持安全自修复、模块名 mtclk 隐藏、防变砖保护与 OnePlus 原厂属性。
 
-下载地址：
-https://gcore.jsdelivr.net/gh/oYoY1337/OMK-update@rel-1.13.2/release/OMK-1.13.2.zip
+下载地址（CDN）：
+https://cdn.jsdelivr.net/gh/oYoY1337/OMK-update@rel-1.13.2/release/OMK-1.13.2.zip
+备用下载（GitHub Release）：
+https://github.com/oYoY1337/OMK-update/releases/download/rel-1.13.2/OMK-1.13.2.zip
